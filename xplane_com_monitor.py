@@ -214,31 +214,65 @@ def polling_loop():
     while True:
         time.sleep(1)
         try:
-            id_rx1 = get_dataref_id("sim/cockpit2/radios/actuators/audio_selection_com1")
-            id_rx2 = get_dataref_id("sim/cockpit2/radios/actuators/audio_selection_com2")
-            id_tx  = get_dataref_id("sim/cockpit2/radios/actuators/audio_com_selection")
-            if not all([id_rx1, id_rx2, id_tx]):
+            id_rx1   = get_dataref_id("sim/cockpit2/radios/actuators/audio_selection_com1")
+            id_rx2   = get_dataref_id("sim/cockpit2/radios/actuators/audio_selection_com2")
+            id_tx    = get_dataref_id("sim/cockpit2/radios/actuators/audio_com_selection")
+            id_freq1 = get_dataref_id("sim/cockpit2/radios/actuators/com1_frequency_hz_833")
+            id_freq2 = get_dataref_id("sim/cockpit2/radios/actuators/com2_frequency_hz_833")
+            id_stby1 = get_dataref_id("sim/cockpit2/radios/actuators/com1_standby_frequency_hz_833")
+            id_stby2 = get_dataref_id("sim/cockpit2/radios/actuators/com2_standby_frequency_hz_833")
+
+            if not all([id_rx1, id_rx2, id_tx, id_freq1, id_freq2, id_stby1, id_stby2]):
                 continue
-            rx1 = get_dataref_value(id_rx1)
-            rx2 = get_dataref_value(id_rx2)
-            tx  = get_dataref_value(id_tx)
-            if None in [rx1, rx2, tx]:
+
+            rx1   = get_dataref_value(id_rx1)
+            rx2   = get_dataref_value(id_rx2)
+            tx    = get_dataref_value(id_tx)
+            freq1 = get_dataref_value(id_freq1)
+            freq2 = get_dataref_value(id_freq2)
+            stby1 = get_dataref_value(id_stby1)
+            stby2 = get_dataref_value(id_stby2)
+
+            if None in [rx1, rx2, tx, freq1, freq2, stby1, stby2]:
                 dataref_ids.clear()
                 continue
+
             state = {
                 "rx1": rx1 != 0,
                 "rx2": rx2 != 0,
                 "tx1": tx == 6,
                 "tx2": tx == 7,
+                "freq1": freq1,
+                "freq2": freq2,
+                "stby1": stby1,
+                "stby2": stby2,
             }
+
             if state == prev_state:
                 continue
             prev_state = state.copy()
-            print(f"[STATE] RX1={state['rx1']} RX2={state['rx2']} TX1={state['tx1']} TX2={state['tx2']}", flush=True)
+
+            mhz1  = f"{str(freq1)[:-3]}.{str(freq1)[-3:]}"
+            mhz2  = f"{str(freq2)[:-3]}.{str(freq2)[-3:]}"
+            mhzs1 = f"{str(stby1)[:-3]}.{str(stby1)[-3:]}"
+            mhzs2 = f"{str(stby2)[:-3]}.{str(stby2)[-3:]}"
+
+            print(f"[STATE] RX1={state['rx1']} RX2={state['rx2']} TX1={state['tx1']} TX2={state['tx2']} F1={mhz1} F2={mhz2}", flush=True)
+
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.rx1"], "com1_on" if state["rx1"] else "com1_off")
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.rx2"], "com2_on" if state["rx2"] else "com2_off")
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.tx1"], "mic1_on" if state["tx1"] else "mic1_off")
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.tx2"], "mic2_on" if state["tx2"] else "mic2_off")
+
+            def send_title(context, title):
+                if ws_conn and context:
+                    ws_conn.send(json.dumps({"event": "setTitle", "context": context, "payload": {"title": title, "target": 0}}))
+
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.rx1"],   mhz1)
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.rx2"],   mhz2)
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.swap1"], mhzs1)
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.swap2"], mhzs2)
+
         except Exception as e:
             print(f"[ERROR] polling: {e}", flush=True)
 

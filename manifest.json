@@ -29,7 +29,7 @@
         {
             "Name": "TX COM1",
             "Icon": "bitmaps/mic1",
-            "States": [{ "Image": "bitmaps/mic1" }],
+            "States": [{ "Image": "bitmaps/mic1", "TitleAlignment": "top" }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Transmitir por COM1",
