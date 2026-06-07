@@ -46,8 +46,8 @@
         },
         {
             "Name": "Swap COM1",
-            "Icon": "bitmaps/com1",
-            "States": [{ "Image": "bitmaps/com1" }],
+            "Icon": "bitmaps/swap1",
+            "States": [{ "Image": "bitmaps/swap1" }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Swap activa<->standby COM1",
@@ -55,8 +55,8 @@
         },
         {
             "Name": "Swap COM2",
-            "Icon": "bitmaps/com2",
-            "States": [{ "Image": "bitmaps/com2" }],
+            "Icon": "bitmaps/swap2",
+            "States": [{ "Image": "bitmaps/swap2" }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Swap activa<->standby COM2",

@@ -68,6 +68,8 @@ ICONS = {
     "mic1_off": load_icon(os.path.join(ICON_DIR, "mic1.png")),
     "mic2_on":  load_icon(os.path.join(ICON_DIR, "mic2on.png")),
     "mic2_off": load_icon(os.path.join(ICON_DIR, "mic2.png")),
+    "swap1": load_icon(os.path.join(ICON_DIR, "swap1.png")),
+    "swap2": load_icon(os.path.join(ICON_DIR, "swap2.png")),
 }
 
 # =============================================================================
