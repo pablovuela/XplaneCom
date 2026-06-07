@@ -2,11 +2,20 @@
 import sys
 import os
 sys.path.append(os.path.dirname(__file__))
-sys.path.insert(0, os.path.dirname(__file__))
 
 # =============================================================================
 # xplane_com_monitor.py — Plugin OpenDeck para X-Plane 12
-# Control de RX/TX de radios COM1 y COM2 con iconos dinámicos
+# Control completo de radios COM1 y COM2
+#
+# Acciones:
+#   dronpablo.xplanecom.rx1    — Toggle recepción COM1
+#   dronpablo.xplanecom.rx2    — Toggle recepción COM2
+#   dronpablo.xplanecom.tx1    — Seleccionar TX en COM1
+#   dronpablo.xplanecom.tx2    — Seleccionar TX en COM2
+#   dronpablo.xplanecom.swap1  — Swap activa<->standby COM1
+#   dronpablo.xplanecom.swap2  — Swap activa<->standby COM2
+#   dronpablo.xplanecom.freq1  — Perilla frecuencia standby COM1
+#   dronpablo.xplanecom.freq2  — Perilla frecuencia standby COM2
 # =============================================================================
 
 import json
@@ -34,7 +43,14 @@ XPLANE_API = "http://localhost:8086/api/v3/datarefs"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 ICON_DIR   = os.path.join(PLUGIN_DIR, "bitmaps")
 
-# --- Iconos ------------------------------------------------------------------
+# =============================================================================
+# ESTADO EN MEMORIA
+# =============================================================================
+freq_mode = {"com1": "coarse", "com2": "coarse"}  # coarse | fine
+
+# =============================================================================
+# ICONOS
+# =============================================================================
 def load_icon(path):
     try:
         with open(path, 'rb') as f:
@@ -54,18 +70,26 @@ ICONS = {
     "mic2_off": load_icon(os.path.join(ICON_DIR, "mic2.png")),
 }
 
-# --- Contextos de botones ----------------------------------------------------
+# =============================================================================
+# CONTEXTOS DE BOTONES
+# =============================================================================
 ACTION_CONTEXTS = {
-    "dronpablo.xplanecom.rx1": None,
-    "dronpablo.xplanecom.rx2": None,
-    "dronpablo.xplanecom.tx1": None,
-    "dronpablo.xplanecom.tx2": None,
+    "dronpablo.xplanecom.rx1":   None,
+    "dronpablo.xplanecom.rx2":   None,
+    "dronpablo.xplanecom.tx1":   None,
+    "dronpablo.xplanecom.tx2":   None,
+    "dronpablo.xplanecom.swap1": None,
+    "dronpablo.xplanecom.swap2": None,
+    "dronpablo.xplanecom.freq1": None,
+    "dronpablo.xplanecom.freq2": None,
 }
 
 ws_conn = None
 dataref_ids = {}
 
-# --- API X-Plane -------------------------------------------------------------
+# =============================================================================
+# API X-PLANE
+# =============================================================================
 def get_dataref_id(name):
     if name in dataref_ids:
         return dataref_ids[name]
@@ -105,7 +129,9 @@ def set_dataref_value(did, value):
         print(f"[ERROR] set_dataref_value {did}={value}: {e}", flush=True)
         return False
 
-# --- Acciones ----------------------------------------------------------------
+# =============================================================================
+# ACCIONES RX / TX
+# =============================================================================
 def action_rx_toggle(canal):
     name = f"sim/cockpit2/radios/actuators/audio_selection_com{canal}"
     did = get_dataref_id(name)
@@ -113,13 +139,58 @@ def action_rx_toggle(canal):
     current = get_dataref_value(did)
     if current is None: return
     set_dataref_value(did, 0 if current != 0 else 1)
+    print(f"[RX] COM{canal} → {'OFF' if current != 0 else 'ON'}", flush=True)
 
 def action_tx_select(canal):
     did = get_dataref_id("sim/cockpit2/radios/actuators/audio_com_selection")
     if did is None: return
     set_dataref_value(did, 5 + canal)  # 1→6, 2→7
+    print(f"[TX] COM{canal}", flush=True)
 
-# --- Enviar setImage ---------------------------------------------------------
+# =============================================================================
+# ACCIONES SWAP
+# =============================================================================
+def action_swap(canal):
+    name_activa  = f"sim/cockpit2/radios/actuators/com{canal}_frequency_hz_833"
+    name_standby = f"sim/cockpit2/radios/actuators/com{canal}_standby_frequency_hz_833"
+    id_activa  = get_dataref_id(name_activa)
+    id_standby = get_dataref_id(name_standby)
+    if not all([id_activa, id_standby]): return
+    activa  = get_dataref_value(id_activa)
+    standby = get_dataref_value(id_standby)
+    if None in [activa, standby]: return
+    set_dataref_value(id_activa,  standby)
+    set_dataref_value(id_standby, activa)
+    mhz_a = f"{str(standby)[:-3]}.{str(standby)[-3:]}"
+    mhz_s = f"{str(activa)[:-3]}.{str(activa)[-3:]}"
+    print(f"[SWAP] COM{canal}: activa={mhz_a} stby={mhz_s}", flush=True)
+
+# =============================================================================
+# ACCIONES FRECUENCIA
+# =============================================================================
+def action_freq(canal, ticks):
+    """Ajusta la frecuencia STANDBY según el modo coarse/fine"""
+    key  = f"com{canal}"
+    mode = freq_mode[key]
+    step = 1000 if mode == "coarse" else 25
+    name_standby = f"sim/cockpit2/radios/actuators/com{canal}_standby_frequency_hz_833"
+    did = get_dataref_id(name_standby)
+    if did is None: return
+    current = get_dataref_value(did)
+    if current is None: return
+    new_val = max(118000, min(136975, current + ticks * step))
+    set_dataref_value(did, new_val)
+    mhz = f"{str(new_val)[:-3]}.{str(new_val)[-3:]}"
+    print(f"[FREQ] COM{canal} stby {mode}: {mhz} MHz", flush=True)
+
+def action_freq_toggle_mode(canal):
+    key = f"com{canal}"
+    freq_mode[key] = "fine" if freq_mode[key] == "coarse" else "coarse"
+    print(f"[FREQ] COM{canal} modo → {freq_mode[key]}", flush=True)
+
+# =============================================================================
+# OPENDECK: setImage
+# =============================================================================
 def set_image(context, icon_key):
     if ws_conn is None or context is None: return
     icon = ICONS.get(icon_key)
@@ -133,7 +204,9 @@ def set_image(context, icon_key):
     except Exception as e:
         print(f"[ERROR] setImage: {e}", flush=True)
 
-# --- Polling -----------------------------------------------------------------
+# =============================================================================
+# POLLING DE ESTADO
+# =============================================================================
 def polling_loop():
     prev_state = {}
     while True:
@@ -167,7 +240,9 @@ def polling_loop():
         except Exception as e:
             print(f"[ERROR] polling: {e}", flush=True)
 
-# --- WebSocket callbacks -----------------------------------------------------
+# =============================================================================
+# WEBSOCKET CALLBACKS
+# =============================================================================
 def on_open(ws):
     global ws_conn
     ws_conn = ws
@@ -182,10 +257,12 @@ def on_message(ws, message):
         action  = msg.get("action")
         context = msg.get("context")
 
+        # Registrar contexto cuando el botón aparece en pantalla
         if event == "willAppear" and action in ACTION_CONTEXTS:
             ACTION_CONTEXTS[action] = context
             print(f"[WS] willAppear: {action} → {context}", flush=True)
 
+        # Pulsación de botón
         elif event == "keyDown":
             if action == "dronpablo.xplanecom.rx1":
                 threading.Thread(target=action_rx_toggle, args=(1,), daemon=True).start()
@@ -195,6 +272,29 @@ def on_message(ws, message):
                 threading.Thread(target=action_tx_select, args=(1,), daemon=True).start()
             elif action == "dronpablo.xplanecom.tx2":
                 threading.Thread(target=action_tx_select, args=(2,), daemon=True).start()
+            elif action == "dronpablo.xplanecom.swap1":
+                threading.Thread(target=action_swap, args=(1,), daemon=True).start()
+            elif action == "dronpablo.xplanecom.swap2":
+                threading.Thread(target=action_swap, args=(2,), daemon=True).start()
+            elif action == "dronpablo.xplanecom.freq1":
+                threading.Thread(target=action_freq_toggle_mode, args=(1,), daemon=True).start()
+            elif action == "dronpablo.xplanecom.freq2":
+                threading.Thread(target=action_freq_toggle_mode, args=(2,), daemon=True).start()
+
+        # Pulsación de perilla
+        elif event == "dialDown":
+            if action == "dronpablo.xplanecom.freq1":
+                threading.Thread(target=action_freq_toggle_mode, args=(1,), daemon=True).start()
+            elif action == "dronpablo.xplanecom.freq2":
+                threading.Thread(target=action_freq_toggle_mode, args=(2,), daemon=True).start()
+
+        # Giro de perilla
+        elif event == "dialRotate":
+            ticks = msg.get("payload", {}).get("ticks", 0)
+            if action == "dronpablo.xplanecom.freq1":
+                threading.Thread(target=action_freq, args=(1, ticks), daemon=True).start()
+            elif action == "dronpablo.xplanecom.freq2":
+                threading.Thread(target=action_freq, args=(2, ticks), daemon=True).start()
 
     except Exception as e:
         print(f"[ERROR] on_message: {e}", flush=True)
@@ -205,7 +305,9 @@ def on_error(ws, error):
 def on_close(ws, code, msg):
     print(f"[WS] Cerrado: {code} {msg}", flush=True)
 
-# --- Main --------------------------------------------------------------------
+# =============================================================================
+# MAIN
+# =============================================================================
 if __name__ == "__main__":
     print(f"[INIT] Conectando a ws://localhost:{WS_PORT}", flush=True)
     ws = websocket.WebSocketApp(
