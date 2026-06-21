@@ -48,6 +48,11 @@ ICON_DIR   = os.path.join(PLUGIN_DIR, "bitmaps")
 # =============================================================================
 freq_mode = {"com1": "coarse", "com2": "coarse"}  # coarse | fine
 
+# Caché local del último valor de standby conocido (para actualización optimista)
+# Se inicializa en None y se rellena en cuanto el polling lee el primer valor real
+local_stby = {"com1": None, "com2": None}
+local_stby_lock = threading.Lock()
+
 # =============================================================================
 # ICONOS
 # =============================================================================
@@ -132,6 +137,20 @@ def set_dataref_value(did, value):
         return False
 
 # =============================================================================
+# UTILIDAD: formatear frecuencia
+# =============================================================================
+def fmt_mhz(value):
+    s = str(value)
+    return f"{s[:-3]}.{s[-3:]}"
+
+def send_title(context, title):
+    if ws_conn and context:
+        try:
+            ws_conn.send(json.dumps({"event": "setTitle", "context": context, "payload": {"title": title, "target": 0}}))
+        except Exception as e:
+            print(f"[ERROR] setTitle: {e}", flush=True)
+
+# =============================================================================
 # ACCIONES RX / TX
 # =============================================================================
 def action_rx_toggle(canal):
@@ -163,27 +182,54 @@ def action_swap(canal):
     if None in [activa, standby]: return
     set_dataref_value(id_activa,  standby)
     set_dataref_value(id_standby, activa)
-    mhz_a = f"{str(standby)[:-3]}.{str(standby)[-3:]}"
-    mhz_s = f"{str(activa)[:-3]}.{str(activa)[-3:]}"
-    print(f"[SWAP] COM{canal}: activa={mhz_a} stby={mhz_s}", flush=True)
+
+    # Actualización optimista: tras el swap, el nuevo standby es la antigua activa
+    key = f"com{canal}"
+    with local_stby_lock:
+        local_stby[key] = activa
+    action_uuid = f"dronpablo.xplanecom.swap{canal}"
+    send_title(ACTION_CONTEXTS[action_uuid], fmt_mhz(activa))
+
+    print(f"[SWAP] COM{canal}: activa={fmt_mhz(standby)} stby={fmt_mhz(activa)}", flush=True)
 
 # =============================================================================
-# ACCIONES FRECUENCIA
+# ACCIONES FRECUENCIA (actualización optimista)
 # =============================================================================
 def action_freq(canal, ticks):
-    """Ajusta la frecuencia STANDBY según el modo coarse/fine"""
+    """Ajusta la frecuencia STANDBY según el modo coarse/fine.
+    Actualiza inmediatamente el valor local y la pantalla del deck,
+    y envía el cambio a X-Plane. El polling de fondo corrige cualquier
+    desincronización cada 1s."""
     key  = f"com{canal}"
     mode = freq_mode[key]
     step = 1000 if mode == "coarse" else 25
     name_standby = f"sim/cockpit2/radios/actuators/com{canal}_standby_frequency_hz_833"
-    did = get_dataref_id(name_standby)
-    if did is None: return
-    current = get_dataref_value(did)
-    if current is None: return
+
+    with local_stby_lock:
+        current = local_stby[key]
+
+    # Si todavía no tenemos un valor en caché (arranque), leerlo una vez de X-Plane
+    if current is None:
+        did = get_dataref_id(name_standby)
+        if did is None: return
+        current = get_dataref_value(did)
+        if current is None: return
+
     new_val = max(118000, min(136975, current + ticks * step))
-    set_dataref_value(did, new_val)
-    mhz = f"{str(new_val)[:-3]}.{str(new_val)[-3:]}"
-    print(f"[FREQ] COM{canal} stby {mode}: {mhz} MHz", flush=True)
+
+    # 1) Actualizar caché local y pantalla INMEDIATAMENTE
+    with local_stby_lock:
+        local_stby[key] = new_val
+    action_uuid = f"dronpablo.xplanecom.freq{canal}"
+    send_title(ACTION_CONTEXTS[action_uuid], fmt_mhz(new_val))
+    # El botón de swap correspondiente también muestra el standby
+    swap_uuid = f"dronpablo.xplanecom.swap{canal}"
+    send_title(ACTION_CONTEXTS[swap_uuid], fmt_mhz(new_val))
+
+    # 2) Enviar a X-Plane (puede tardar, pero la pantalla ya está actualizada)
+    did = get_dataref_id(name_standby)
+    if did is not None:
+        set_dataref_value(did, new_val)
 
 def action_freq_toggle_mode(canal):
     key = f"com{canal}"
@@ -207,7 +253,7 @@ def set_image(context, icon_key):
         print(f"[ERROR] setImage: {e}", flush=True)
 
 # =============================================================================
-# POLLING DE ESTADO
+# POLLING DE ESTADO (corrige cualquier desincronización cada 1s)
 # =============================================================================
 def polling_loop():
     prev_state = {}
@@ -237,6 +283,11 @@ def polling_loop():
                 dataref_ids.clear()
                 continue
 
+            # Mantener el caché local sincronizado con la realidad de X-Plane
+            with local_stby_lock:
+                local_stby["com1"] = stby1
+                local_stby["com2"] = stby2
+
             state = {
                 "rx1": rx1 != 0,
                 "rx2": rx2 != 0,
@@ -252,26 +303,19 @@ def polling_loop():
                 continue
             prev_state = state.copy()
 
-            mhz1  = f"{str(freq1)[:-3]}.{str(freq1)[-3:]}"
-            mhz2  = f"{str(freq2)[:-3]}.{str(freq2)[-3:]}"
-            mhzs1 = f"{str(stby1)[:-3]}.{str(stby1)[-3:]}"
-            mhzs2 = f"{str(stby2)[:-3]}.{str(stby2)[-3:]}"
-
-            print(f"[STATE] RX1={state['rx1']} RX2={state['rx2']} TX1={state['tx1']} TX2={state['tx2']} F1={mhz1} F2={mhz2}", flush=True)
+            print(f"[STATE] RX1={state['rx1']} RX2={state['rx2']} TX1={state['tx1']} TX2={state['tx2']} F1={fmt_mhz(freq1)} F2={fmt_mhz(freq2)}", flush=True)
 
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.rx1"], "com1_on" if state["rx1"] else "com1_off")
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.rx2"], "com2_on" if state["rx2"] else "com2_off")
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.tx1"], "mic1_on" if state["tx1"] else "mic1_off")
             set_image(ACTION_CONTEXTS["dronpablo.xplanecom.tx2"], "mic2_on" if state["tx2"] else "mic2_off")
 
-            def send_title(context, title):
-                if ws_conn and context:
-                    ws_conn.send(json.dumps({"event": "setTitle", "context": context, "payload": {"title": title, "target": 0}}))
-
-            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.rx1"],   mhz1)
-            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.rx2"],   mhz2)
-            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.swap1"], mhzs1)
-            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.swap2"], mhzs2)
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.rx1"],   fmt_mhz(freq1))
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.rx2"],   fmt_mhz(freq2))
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.swap1"], fmt_mhz(stby1))
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.swap2"], fmt_mhz(stby2))
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.freq1"], fmt_mhz(stby1))
+            send_title(ACTION_CONTEXTS["dronpablo.xplanecom.freq2"], fmt_mhz(stby2))
 
         except Exception as e:
             print(f"[ERROR] polling: {e}", flush=True)
