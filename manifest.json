@@ -2,7 +2,7 @@
     "Name": "X-Plane COM Radio",
     "Description": "Control completo de radios COM1 y COM2 para X-Plane 12",
     "Author": "dronpablo",
-    "Version": "1.1.0",
+    "Version": "1.3.0",
     "CodePathLin": "xplane_com_monitor.py",
     "Icon": "bitmaps/com1",
     "Category": "X-Plane 12",
@@ -11,7 +11,7 @@
         {
             "Name": "RX COM1",
             "Icon": "bitmaps/com1",
-            "States": [{ "Image": "bitmaps/com1" }],
+            "States": [{ "Image": "bitmaps/com1", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Toggle recepción COM1",
@@ -20,7 +20,7 @@
         {
             "Name": "RX COM2",
             "Icon": "bitmaps/com2",
-            "States": [{ "Image": "bitmaps/com2" }],
+            "States": [{ "Image": "bitmaps/com2", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Toggle recepción COM2",
@@ -29,7 +29,7 @@
         {
             "Name": "TX COM1",
             "Icon": "bitmaps/mic1",
-            "States": [{ "Image": "bitmaps/mic1", "TitleAlignment": "top" }],
+            "States": [{ "Image": "bitmaps/mic1", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Transmitir por COM1",
@@ -38,7 +38,7 @@
         {
             "Name": "TX COM2",
             "Icon": "bitmaps/mic2",
-            "States": [{ "Image": "bitmaps/mic2" }],
+            "States": [{ "Image": "bitmaps/mic2", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Transmitir por COM2",
@@ -47,7 +47,7 @@
         {
             "Name": "Swap COM1",
             "Icon": "bitmaps/swap1",
-            "States": [{ "Image": "bitmaps/swap1" }],
+            "States": [{ "Image": "bitmaps/swap1", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Swap activa<->standby COM1",
@@ -56,7 +56,7 @@
         {
             "Name": "Swap COM2",
             "Icon": "bitmaps/swap2",
-            "States": [{ "Image": "bitmaps/swap2" }],
+            "States": [{ "Image": "bitmaps/swap2", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Keypad"],
             "SupportedInMultiActions": false,
             "Tooltip": "Swap activa<->standby COM2",
@@ -65,7 +65,7 @@
         {
             "Name": "Frecuencia COM1",
             "Icon": "bitmaps/com1",
-            "States": [{ "Image": "bitmaps/com1" }],
+            "States": [{ "Image": "bitmaps/com1", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Encoder"],
             "SupportedInMultiActions": false,
             "Tooltip": "Ajustar frecuencia standby COM1 (pulsar = modo fino)",
@@ -74,7 +74,7 @@
         {
             "Name": "Frecuencia COM2",
             "Icon": "bitmaps/com2",
-            "States": [{ "Image": "bitmaps/com2" }],
+            "States": [{ "Image": "bitmaps/com2", "TitleAlignment": "top", "ShowTitle": true }],
             "Controllers": ["Encoder"],
             "SupportedInMultiActions": false,
             "Tooltip": "Ajustar frecuencia standby COM2 (pulsar = modo fino)",
