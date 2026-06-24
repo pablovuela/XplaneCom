@@ -12,11 +12,11 @@
    inkscape:export-filename="../bitmaps/swap2.png"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
+   xml:space="preserve"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
+   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
      id="namedview1"
      pagecolor="#505050"
      bordercolor="#ffffff"
@@ -27,17 +27,15 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
      inkscape:zoom="6.0069951"
-     inkscape:cx="70.750848"
-     inkscape:cy="68.91965"
+     inkscape:cx="70.667612"
+     inkscape:cy="68.753177"
      inkscape:window-width="3440"
      inkscape:window-height="1403"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g11" />
-  <defs
-     id="defs1">
-    <marker
+     inkscape:current-layer="g1" /><defs
+     id="defs1"><marker
        style="overflow:visible"
        id="marker9"
        refX="0"
@@ -49,14 +47,11 @@
        viewBox="0 0 1 1"
        inkscape:isstock="true"
        inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
+       preserveAspectRatio="xMidYMid"><path
          transform="scale(0.5)"
          style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
          d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path9" />
-    </marker>
-    <marker
+         id="path9" /></marker><marker
        style="overflow:visible"
        id="Triangle"
        refX="0"
@@ -68,27 +63,57 @@
        viewBox="0 0 1 1"
        inkscape:isstock="true"
        inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
+       preserveAspectRatio="xMidYMid"><path
          transform="scale(0.5)"
          style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
          d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135" />
-    </marker>
-  </defs>
-  <g
+         id="path135" /></marker></defs><g
+     inkscape:label="COM1ON copy"
+     inkscape:groupmode="layer"
+     id="g1"
+     style="display:inline"><rect
+       style="fill:#000000;stroke:none;stroke-width:0.264583"
+       id="rect1"
+       width="38.099998"
+       height="38.099998"
+       x="0"
+       y="0" /><text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:17.2373px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';writing-mode:lr-tb;direction:ltr;fill:#ffffff;stroke:none;stroke-width:1.43645"
+       x="-0.27545092"
+       y="39.489418"
+       id="text1"
+       transform="scale(1.1544338,0.86622553)"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';fill:#ffffff;stroke:none;stroke-width:1.43645"
+         x="-0.27545092"
+         y="39.489418">COM</tspan></text><path
+       id="path1"
+       style="fill:#ffffff;stroke-width:0.264583"
+       d="m 13.015715,15.812468 h 12.068568 l -6.034284,5.241458 z"
+       sodipodi:nodetypes="cccc" /><text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8.95552px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';writing-mode:lr-tb;direction:ltr;fill:#ffffff;stroke:none;stroke-width:0.746297"
+       x="1.6317301"
+       y="9.4880819"
+       id="text2"
+       transform="scale(1.0186669,0.98167516)"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';fill:#ffffff;stroke:none;stroke-width:0.746297"
+         x="1.6317301"
+         y="9.4880819">Xplane</tspan></text></g><g
      inkscape:label="SWAP2"
      inkscape:groupmode="layer"
      id="g11"
-     style="display:inline">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect9"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.29743px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#b3b3b3;stroke:none;stroke-width:0.691459"
        x="8.1305809"
@@ -98,12 +123,10 @@
          id="tspan10"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';fill:#b3b3b3;stroke:none;stroke-width:0.691459"
          x="8.1305809"
-         y="18.767782">STBY</tspan></text>
-    <path
+         y="18.767782">STBY</tspan></text><path
        style="fill:#808080;fill-opacity:1;stroke:#b3b3b3;stroke-width:1.532;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#Triangle);marker-end:url(#marker9)"
        d="M 5.647607,21.98489 H 32.452393"
-       id="path10" />
-    <text
+       id="path10" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13.7228px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:6.91112;stroke-dasharray:none;stroke-opacity:1"
        x="14.511177"
@@ -113,21 +136,17 @@
          id="tspan11"
          style="fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:6.91112"
          x="14.511177"
-         y="34.311733">2</tspan></text>
-  </g>
-  <g
+         y="34.311733">2</tspan></text></g><g
      inkscape:label="SWAP1"
      inkscape:groupmode="layer"
      id="g8"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect7"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.29743px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#b3b3b3;stroke:none;stroke-width:0.691459"
        x="8.1305809"
@@ -137,12 +156,10 @@
          id="tspan7"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';fill:#b3b3b3;stroke:none;stroke-width:0.691459"
          x="8.1305809"
-         y="18.767782">STBY</tspan></text>
-    <path
+         y="18.767782">STBY</tspan></text><path
        style="fill:#b3b3b3;fill-opacity:1;stroke:#b2b2b2;stroke-width:1.53202;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#Triangle);marker-end:url(#marker9)"
        d="M 5.647607,21.98489 H 32.452393"
-       id="path8" />
-    <text
+       id="path8" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:13.7228px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:6.91112;stroke-dasharray:none;stroke-opacity:1"
        x="14.511177"
@@ -152,21 +169,17 @@
          id="tspan9"
          style="fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:6.91112"
          x="14.511177"
-         y="34.311733">1</tspan></text>
-  </g>
-  <g
+         y="34.311733">1</tspan></text></g><g
      inkscape:label="MIC2ON"
      inkscape:groupmode="layer"
      id="g15"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect14"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';writing-mode:lr-tb;direction:ltr;fill:#ffffff;stroke:none;stroke-width:1.24429"
        x="-0.069596857"
@@ -176,26 +189,21 @@
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';fill:#ffffff;stroke:none;stroke-width:1.24429"
          x="-0.069596857"
          y="34.206741"
-         id="tspan16">MIC2</tspan></text>
-    <path
+         id="tspan16">MIC2</tspan></text><path
        id="path15"
        style="fill:#ffffff;stroke-width:0.264583"
        d="m 13.015715,16.825523 h 12.068568 l -6.034284,5.241458 z"
-       sodipodi:nodetypes="cccc" />
-  </g>
-  <g
+       sodipodi:nodetypes="cccc" /></g><g
      inkscape:label="MIC2"
      inkscape:groupmode="layer"
      id="g13"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect12"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#808080;stroke:none;stroke-width:1.24429"
        x="-0.069649667"
@@ -205,21 +213,17 @@
          id="tspan13"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';fill:#808080;stroke:none;stroke-width:1.24429"
          x="-0.069649667"
-         y="28.877192">MIC2</tspan></text>
-  </g>
-  <g
+         y="28.877192">MIC2</tspan></text></g><g
      inkscape:label="COM2ON"
      inkscape:groupmode="layer"
      id="g5"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect5"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';writing-mode:lr-tb;direction:ltr;fill:#ffffff;stroke:none;stroke-width:1.24429"
        x="-0.069596857"
@@ -229,26 +233,21 @@
          id="tspan5"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';fill:#ffffff;stroke:none;stroke-width:1.24429"
          x="-0.069596857"
-         y="34.206741">COM2</tspan></text>
-    <path
+         y="34.206741">COM2</tspan></text><path
        id="path5"
        style="fill:#ffffff;stroke-width:0.264583"
        d="m 13.015715,16.825523 h 12.068568 l -6.034284,5.241458 z"
-       sodipodi:nodetypes="cccc" />
-  </g>
-  <g
+       sodipodi:nodetypes="cccc" /></g><g
      inkscape:label="COM2"
      inkscape:groupmode="layer"
      id="g4"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect4"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#808080;stroke:none;stroke-width:1.24429"
        x="-0.069649667"
@@ -258,21 +257,17 @@
          id="tspan3"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';fill:#808080;stroke:none;stroke-width:1.24429"
          x="-0.069649667"
-         y="28.877192">COM2</tspan></text>
-  </g>
-  <g
+         y="28.877192">COM2</tspan></text></g><g
      inkscape:label="MIC1ON"
      inkscape:groupmode="layer"
      id="g14"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect13"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';writing-mode:lr-tb;direction:ltr;fill:#ffffff;stroke:none;stroke-width:1.24429"
        x="-0.069596857"
@@ -282,26 +277,21 @@
          id="tspan14"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';fill:#ffffff;stroke:none;stroke-width:1.24429"
          x="-0.069596857"
-         y="34.206741">MIC1</tspan></text>
-    <path
+         y="34.206741">MIC1</tspan></text><path
        id="path14"
        style="fill:#ffffff;stroke-width:0.264583"
        d="m 13.015715,16.825523 h 12.068568 l -6.034284,5.241458 z"
-       sodipodi:nodetypes="cccc" />
-  </g>
-  <g
+       sodipodi:nodetypes="cccc" /></g><g
      inkscape:label="MIC1"
      inkscape:groupmode="layer"
      id="g12"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect11"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#808080;stroke:none;stroke-width:1.24429"
        x="-0.069649667"
@@ -311,21 +301,17 @@
          id="tspan12"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';fill:#808080;stroke:none;stroke-width:1.24429"
          x="-0.069649667"
-         y="28.877192">MIC1</tspan></text>
-  </g>
-  <g
+         y="28.877192">MIC1</tspan></text></g><g
      inkscape:label="COM1ON"
      inkscape:groupmode="layer"
      id="g6"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect3"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';writing-mode:lr-tb;direction:ltr;fill:#ffffff;stroke:none;stroke-width:1.24429"
        x="-0.069596857"
@@ -335,26 +321,21 @@
          id="tspan4"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono Bold';fill:#ffffff;stroke:none;stroke-width:1.24429"
          x="-0.069596857"
-         y="34.206741">COM1</tspan></text>
-    <path
+         y="34.206741">COM1</tspan></text><path
        id="path4"
        style="fill:#ffffff;stroke-width:0.264583"
        d="m 13.015715,16.825523 h 12.068568 l -6.034284,5.241458 z"
-       sodipodi:nodetypes="cccc" />
-  </g>
-  <g
+       sodipodi:nodetypes="cccc" /></g><g
      inkscape:label="COM1"
      inkscape:groupmode="layer"
      id="g7"
-     style="display:none">
-    <rect
+     style="display:none"><rect
        style="fill:#000000;stroke:none;stroke-width:0.264583"
        id="rect6"
        width="38.099998"
        height="38.099998"
        x="0"
-       y="0" />
-    <text
+       y="0" /><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.9314px;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';writing-mode:lr-tb;direction:ltr;display:inline;fill:#808080;stroke:none;stroke-width:1.24429"
        x="-0.069649667"
@@ -364,6 +345,4 @@
          id="tspan6"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';fill:#808080;stroke:none;stroke-width:1.24429"
          x="-0.069649667"
-         y="28.877192">COM1</tspan></text>
-  </g>
-</svg>
+         y="28.877192">COM1</tspan></text></g></svg>
