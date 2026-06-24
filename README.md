@@ -91,6 +91,12 @@ GNU General Public License v3.0 — see [LICENSE](LICENSE) for details
 
 ---
 
+## Dependencias incluidas
+
+Este plugin incluye una copia vendorizada de [websocket-client](https://github.com/websocket-client/websocket-client) v1.9.0, de engn33r, distribuida bajo licencia Apache License 2.0. Se incluye directamente en el repositorio para que el plugin funcione sin pasos de instalación adicionales.
+
+---
+
 ## Author / Autor
 
 dronpablo
