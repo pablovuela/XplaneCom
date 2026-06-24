@@ -4,7 +4,7 @@
     "Author": "dronpablo",
     "Version": "1.0.0",
     "CodePathLin": "xplane_com_monitor.py",
-    "Icon": "icon.png",
+    "Icon": "icon",
     "Category": "X-Plane 12",
     "OS": [{ "Platform": "linux" }],
     "Actions": [
