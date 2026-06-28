@@ -2,7 +2,7 @@
     "Name": "X-Plane COM Radio",
     "Description": "Control completo de radios COM1 y COM2 para X-Plane 12",
     "Author": "dronpablo",
-    "Version": "1.0.1",
+    "Version": "1.0.2",
     "CodePathLin": "xplane_com_monitor.py",
     "Icon": "icon",
     "Category": "X-Plane 12",
